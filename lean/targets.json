@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-234527-3279-HiaiAffineAlphaZRenyiMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\rho$ and $\\sigma$ be positive semidefinite complex matrices of the same size, with $\\rho\\ne 0$ and $\\ker\\sigma\\subseteq\\ker\\rho$. For $\\alpha>0$ and $z>0$, use Hiai’s finite α-z-Rényi divergence given by\n\n$$\n\\begin{aligned}\nX_{\\alpha,z}&=\\rho^{\\alpha/(2z)}\\sigma^{(1-\\alpha)/(2z)},\\\\\nQ_{\\alpha,z}(\\rho\\Vert\\sigma)&=\\operatorname{Tr}\\!\\left[(X_{\\alpha,z}^*X_{\\alpha,z})^z\\right],\\\\\nD_{\\alpha,z}(\\rho\\Vert\\sigma)&=\\frac{\\log\\!\\bigl(Q_{\\alpha,z}(\\rho\\Vert\\sigma)/\\operatorname{Tr}\\rho\\bigr)}{\\alpha-1}\n\\qquad(\\alpha\\ne 1),\\\\\nD_{1,z}(\\rho\\Vert\\sigma)&=\\frac{\\operatorname{Tr}\\bigl(\\rho(\\log\\rho-\\log\\sigma)\\bigr)}{\\operatorname{Tr}\\rho}.\n\\end{aligned}\n$$\n\nFor every such pair in every finite dimension, every $\\kappa>0$ and $z_0\\ge 0$, and every $0<\\alpha\\le\\beta$, does the following inequality hold along $z(t)=\\kappa t+z_0$?\n\n$$\nD_{\\alpha,z(\\alpha)}(\\rho\\Vert\\sigma)\\le D_{\\beta,z(\\beta)}(\\rho\\Vert\\sigma)\n$$",
+          "title": "Hiai’s α-z-Rényi divergence monotonicity question on positive-slope affine lines with support inclusion",
+          "value": "Determines monotonicity on positive-slope affine parameter lines for all positive semidefinite inputs with support inclusion, including comparisons across order one."
+        },
+        "zh": {
+          "statement": "设 $\\rho$ 与 $\\sigma$ 为同阶复半正定矩阵，满足 $\\rho\\ne 0$ 和 $\\ker\\sigma\\subseteq\\ker\\rho$。对 $\\alpha>0$ 与 $z>0$，Hiai 的有限值 α-z-Rényi 散度定义如下。\n\n$$\n\\begin{aligned}\nX_{\\alpha,z}&=\\rho^{\\alpha/(2z)}\\sigma^{(1-\\alpha)/(2z)},\\\\\nQ_{\\alpha,z}(\\rho\\Vert\\sigma)&=\\operatorname{Tr}\\!\\left[(X_{\\alpha,z}^*X_{\\alpha,z})^z\\right],\\\\\nD_{\\alpha,z}(\\rho\\Vert\\sigma)&=\\frac{\\log\\!\\bigl(Q_{\\alpha,z}(\\rho\\Vert\\sigma)/\\operatorname{Tr}\\rho\\bigr)}{\\alpha-1}\n\\qquad(\\alpha\\ne 1),\\\\\nD_{1,z}(\\rho\\Vert\\sigma)&=\\frac{\\operatorname{Tr}\\bigl(\\rho(\\log\\rho-\\log\\sigma)\\bigr)}{\\operatorname{Tr}\\rho}.\n\\end{aligned}\n$$\n\n对每个有限维数、每对满足上述条件的矩阵、每组 $\\kappa>0$ 与 $z_0\\ge 0$，以及每组 $0<\\alpha\\le\\beta$，仿射直线 $z(t)=\\kappa t+z_0$ 上是否总有下列不等式？\n\n$$\nD_{\\alpha,z(\\alpha)}(\\rho\\Vert\\sigma)\\le D_{\\beta,z(\\beta)}(\\rho\\Vert\\sigma)\n$$",
+          "title": "Hiai 的 α-z-Rényi 散度单调性问题（正斜率仿射直线与支撑包含）",
+          "value": "确定任意满足支撑包含关系的半正定输入在正斜率仿射参数直线上的单调性，包括跨越阶数一的比较。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Fumio Hiai"
+        ],
+        "locator": "§3, Remark 3.2, pp. 6–7. The affine-line question starts on p. 7.",
+        "path": "README.md",
+        "prior_credit": "Hiai poses the affine-line question in Remark 3.2 for nonnegative slope and intercept where z is positive. Theorem 3.1(ii) gives the constant-line case, and Remark 3.2 gives the comparison starting at orders strictly between zero and one. The cited TrureTuring declaration D5.S3.Quantum.Divergence.AlphaZAffine.result proves the positive-slope, support-inclusion case represented by this target for all positive orders.",
+        "revision": "2d923a7b7a184c3258d6a4d3eccdbb506418852f",
+        "sha256": "446533bf6c15c7a9a685807876c193ac50efaa4017ad2a26cfce50fd74e512ae"
+      },
+      "state": "preparing",
+      "target_digest": "8a4c163c319371e583307030c3a31ac1ae7ee9e1278d1538e6d9795aeb04b323"
+    }
+  }
 }
