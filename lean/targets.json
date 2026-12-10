@@ -24,6 +24,30 @@
           "value": "确定任意满足支撑包含关系的半正定输入在正斜率仿射参数直线上的单调性，包括跨越阶数一的比较。"
         }
       },
+      "review": {
+        "boundary_cases": "The included boundary z₀ = 0 keeps the scale positive for each positive order. Equal orders are allowed. Order one is included via the normalized Umegaki branch, including comparisons that start or end there and comparisons across it.",
+        "correspondence": {
+          "conclusion": "For every ordered pair of positive orders, the divergence at the smaller order and its affine scale is at most the divergence at the larger order and its affine scale.",
+          "correspondence": "Support projection order is reverse kernel inclusion. The finite source trace is real and |X| to the power 2z equals (Xᴴ X) to the power z. MonotoneOn on Set.Ioi 0 quantifies exactly the ordered positive pairs in the manuscript.",
+          "definitions": "Section 3 p. 5 defines the finite trace moment using |X| to the power 2z, its normalized logarithmic quotient, and the normalized Umegaki value at order one. The target uses the same expressions in spectral functional calculus.",
+          "hypotheses": "The target fixes two complex positive semidefinite matrices of any common finite size, nonzero ρ and ker σ contained in ker ρ. It assumes positive κ and nonnegative z₀, so every positive order has positive scale.",
+          "reviewer": "site-review-GAB_XL4NLiaS4PAH_A_w8VthtbIZ6TeaDNq0XqPCSyU",
+          "scope": "The registered restriction covers positive orders and positively sloped affine lines with support inclusion. Hiai’s fixed-scale case, extended-value inputs and comparisons involving order zero lie outside the frozen quantifiers.",
+          "source_statement": "Hiai, arXiv:2402.16067v3, Remark 3.2 on pp. 6–7 asks whether α ↦ D at (α, κα + z₀) is nondecreasing for nonnegative κ and z₀ where the scale is positive."
+        },
+        "dependencies": "The frozen Target imports only Mathlib, whose matrix order, trace, conjugate transpose and spectral functional calculus express the source formulas. Solution imports the fixed TrureTuring module separately.",
+        "domains": "The manuscript quantifies all common finite matrix sizes over ℂ and all real affine parameters and positive orders subject to the stated conditions. Fintype and DecidableEq allow finite matrix operations, and ρ ≠ 0 rules out the empty index type.",
+        "evidence": {
+          "audit_sha256": "e93416f5ec5ae1f316b6c7764977a764c738259a3ba7477b4997a38660973d46",
+          "owner_pull_request": 1,
+          "proposal_sha256": "74caae52e56cc891e255cae2def953ac64305733022ee4dbdc74f32076098a01"
+        },
+        "nonvacuity": "In dimension two, ρ = σ = diag(1,0) and κ = 1, z₀ = 0 satisfy every input condition with singular matrices. The orders 1/2, 1 and 2 demonstrate that comparisons across and at one are in the domain.",
+        "preparer": "site-publication-2d923a7b7a184c3258d6a4d3eccdbb506418852f",
+        "reviewer": "site-review-GAB_XL4NLiaS4PAH_A_w8VthtbIZ6TeaDNq0XqPCSyU",
+        "source_sha256": "446533bf6c15c7a9a685807876c193ac50efaa4017ad2a26cfce50fd74e512ae",
+        "target_digest": "8a4c163c319371e583307030c3a31ac1ae7ee9e1278d1538e6d9795aeb04b323"
+      },
       "source": {
         "authors": [
           "Fumio Hiai"
@@ -34,7 +58,7 @@
         "revision": "2d923a7b7a184c3258d6a4d3eccdbb506418852f",
         "sha256": "446533bf6c15c7a9a685807876c193ac50efaa4017ad2a26cfce50fd74e512ae"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8a4c163c319371e583307030c3a31ac1ae7ee9e1278d1538e6d9795aeb04b323"
     }
   }
