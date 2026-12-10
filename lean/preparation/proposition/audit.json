@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty index type has only the zero matrix and cannot satisfy ρ ≠ 0. Singular nonzero positive semidefinite matrices are allowed.",
+      "clause": "matrix-inputs",
+      "conclusion": "The input premises apply to the whole affine comparison and leave the matrix size and both matrices universally quantified.",
+      "definitions": "Matrix d d ℂ is a complex square matrix on the finite index set d. PosSemidef is the standard Hermitian positive semidefinite order condition.",
+      "dependencies": "Fintype gives a finite index set for the trace and matrix multiplication, and DecidableEq permits the usual finite matrix constructions.",
+      "hypotheses": "The two PosSemidef premises retain the source domain, and ρ ≠ 0 supplies the nonzero first matrix used in Hiai’s definition of D.",
+      "nonvacuity": "For instance, both matrices can be diag(1,0) in dimension two, satisfying semidefiniteness and nonzeroness of the first matrix.",
+      "quantifiers": "The binder ranges over all finite index types and both square matrices on that same type, allowing every finite positive matrix dimension.",
+      "scope_and_credit": "Section 3 p. 5 and Theorem 3.1 of Hiai use the same matrix domain and normalization premise. The registered support condition is explicit below.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal supports and strict support inclusion both qualify. The second matrix can be singular when its support still contains that of ρ.",
+      "clause": "support-inclusion",
+      "conclusion": "The vector condition yields s(ρ) ≤ s(σ), which places the comparison on the finite supported branch even at and above order one.",
+      "definitions": "For a Hermitian matrix the support is the orthogonal complement of its kernel. The projection order is the inclusion order of these support subspaces.",
+      "dependencies": "Matrix.mulVec expresses application to a vector. Hermitian support and kernel are orthogonal complements in the finite complex space.",
+      "hypotheses": "The premise sends σ times x equal to zero to ρ times x equal to zero, giving ker σ contained in ker ρ, with the direction used in the manuscript.",
+      "nonvacuity": "The pair ρ = diag(1,0) and σ = I₂ exhibits strict support inclusion, and two copies of diag(1,0) exhibit common singular support.",
+      "quantifiers": "Lean quantifies every complex vector indexed by d, so the implication applies to all vectors in the kernel of σ.",
+      "scope_and_credit": "Hiai defines the finite and extended branches in §3 p. 5. The registered restriction chooses support inclusion throughout the order domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For α > 1 the σ power inverts on its support and vanishes on its kernel. At α = 1 the divergence uses the Umegaki branch.",
+      "clause": "spectral-product",
+      "conclusion": "The resulting product agrees with the product inside Hiai’s norm form of Q and is the X used in the Lean trace moment.",
+      "definitions": "The first exponent is α/(2z) and the second is (1−α)/(2z). CFC.rpow takes the spectral real power and the multiplication keeps the displayed order.",
+      "dependencies": "The formula uses spectral functional calculus on positive semidefinite matrices and matrix multiplication in the specified order.",
+      "hypotheses": "Positive α and z give a positive exponent for ρ. Support inclusion permits the finite branch when the exponent of σ is negative.",
+      "nonvacuity": "For both matrices equal to diag(1,0), the product away from order one is diag(1,0), including when the exponent of σ is negative.",
+      "quantifiers": "For each supported matrix pair and positive order and scale, the product has one factor for ρ and one factor for σ.",
+      "scope_and_credit": "The product exponents and the supported-inverse convention come from Hiai’s definition of Q in §3 p. 5. The site names this product X.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues of Xᴴ X contribute zero to its positive z power, so a singular product is still covered.",
+      "clause": "trace-moment",
+      "conclusion": "The real part of the matrix trace matches the manuscript’s Tr because the trace of this positive semidefinite spectral power is real.",
+      "definitions": "The adjoint is Xᴴ in Lean. Since |X| = (Xᴴ X)^(1/2), Hiai’s Tr |X|^(2z) is the trace of (Xᴴ X)^z.",
+      "dependencies": "The equality uses the definition of matrix absolute value and spectral composition for a positive semidefinite Gram matrix.",
+      "hypotheses": "The Gram matrix is positive semidefinite and z is positive. Support inclusion and ρ ≠ 0 give a positive trace moment on the registered domain.",
+      "nonvacuity": "For X = diag(1,0), the Gram matrix has the same diagonal form and its z power has trace one at every positive z.",
+      "quantifiers": "The trace moment uses the same matrix pair and the same order and scale as the product, with no extra choice of matrix or norm.",
+      "scope_and_credit": "Hiai displays both the finite norm form and the trace form of Q in §3 p. 5. The manuscript uses the Gram expression of that same norm form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quotient is applied on both sides of one. At exactly one the target evaluates the explicit Umegaki branch.",
+      "clause": "logarithmic-quotient",
+      "conclusion": "The Lean branch expression is Hiai’s normalized logarithmic quotient with its sign retained when the order is below one.",
+      "definitions": "The numerator is the natural logarithm of Q divided by Tr ρ. The denominator is the signed real number α−1.",
+      "dependencies": "Real.log is the real natural logarithm, and the real part of the complex trace of ρ equals the positive ordinary trace.",
+      "hypotheses": "A nonzero positive semidefinite ρ has positive trace. The finite trace moment is positive under support inclusion, and α ≠ 1 gives a nonzero denominator.",
+      "nonvacuity": "With ρ = σ = diag(1,0), the logarithm is evaluated at one and the denominator is nonzero, for example at orders one half and two.",
+      "quantifiers": "The quotient gives D at every supported positive order α other than one and at the corresponding positive scale z.",
+      "scope_and_credit": "Hiai’s §3 p. 5 divides Q by Tr ρ inside the logarithm. The manuscript and Lean retain that normalization without imposing trace one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pointwise logarithms on the positive spectra extend by zero on the kernels, whose contributions vanish in the displayed weighted trace.",
+      "clause": "order-one",
+      "conclusion": "The branch implements Hiai’s normalized Umegaki relative entropy at α = 1, giving the value used in every comparison involving that order.",
+      "definitions": "Lean takes the real trace of ρ times the difference of the two spectral logarithms and divides by the trace of ρ.",
+      "dependencies": "CFC.log represents the finite spectral logarithm with zero at zero. Traces of products of two Hermitian matrices are real by cyclicity.",
+      "hypotheses": "Kernel inclusion puts the range of ρ inside the support of σ, and nonzero positive semidefinite ρ gives positive trace for the normalization.",
+      "nonvacuity": "Both matrices may be diag(1,0), for which the kernel is nontrivial and the normalized order-one divergence equals zero.",
+      "quantifiers": "The order-one value is defined for every supported pair and every positive z, and it is constant as a function of that scale.",
+      "scope_and_credit": "Hiai names the Umegaki value separately in §3 p. 5. The frozen text and versioned Lean target give the explicit supported trace formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The intercept may equal zero, which still gives positive scales at all positive orders. The strictly positive slope is part of the recorded scope.",
+      "clause": "affine-domain",
+      "conclusion": "The same affine function supplies both scales at the two compared orders, preserving the dependency of z on the order.",
+      "definitions": "The scale at any order t is κt + z₀. In Lean the scale is κ * α + z₀ inside the order-indexed function.",
+      "dependencies": "Scale positivity follows from multiplication of positive real numbers and addition of the nonnegative intercept.",
+      "hypotheses": "The domain requires κ > 0 and z₀ ≥ 0. For t > 0, their sum κt + z₀ is positive, as required in Hiai’s definition.",
+      "nonvacuity": "The choice κ = 1 and z₀ = 0 gives the line z(t) = t for all positive orders, including the order-one point.",
+      "quantifiers": "The slope κ and intercept z₀ vary over all reals satisfying the sign premises, and a single such line is used for the entire comparison.",
+      "scope_and_credit": "Remark 3.2 asks about nonnegative affine parameters on the positive-scale domain. The frozen manuscript specifies positive slope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality of the two orders is allowed. The order domain includes one, with no restriction that both orders lie on the same side of one.",
+      "clause": "monotone-comparison",
+      "conclusion": "The divergence at (α,z(α)) is at most the divergence at (β,z(β)). This is the affirmative, nondecreasing comparison asked in Remark 3.2.",
+      "definitions": "The function sent to MonotoneOn evaluates the same piecewise divergence for the same ρ and σ at each order and at its affine scale.",
+      "dependencies": "MonotoneOn expands to an ordinary non-strict inequality between the function values at any two ordered elements of the specified set.",
+      "hypotheses": "Each order belongs to the open interval above zero, and the real order hypothesis places α at or below β.",
+      "nonvacuity": "For supported inputs with κ = 1 and z₀ = 0 the domain permits the ordered pair one half and two and both comparisons with one.",
+      "quantifiers": "MonotoneOn on Set.Ioi 0 ranges over all pairs of positive real orders with α ≤ β, exactly as specified in both languages.",
+      "scope_and_credit": "Hiai’s Remark 3.2 is the source of the comparison. TrureTuring’s fixed theorem proves this restricted positive-order proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "74caae52e56cc891e255cae2def953ac64305733022ee4dbdc74f32076098a01",
+  "repository": "lean4human/L4H-20261209-234527-3279-HiaiAffineAlphaZRenyiMonotonicity",
+  "reviewer_operation": "site-review-GAB_XL4NLiaS4PAH_A_w8VthtbIZ6TeaDNq0XqPCSyU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README expresses the supported positive-slope part of Hiai’s Remark 3.2, with the divergence defined as in §3 p. 5. Each matrix, parameter, support and order condition has a counterpart in the target. The clauses cover the two positive-order formula branches, all ordered positive comparisons, and the non-strict direction. The frozen scope supplies the restrictions explicitly, and the fixed TrureTuring declaration covers those same quantifiers.",
+  "source_digest": "446533bf6c15c7a9a685807876c193ac50efaa4017ad2a26cfce50fd74e512ae",
+  "target_id": "proposition"
+}

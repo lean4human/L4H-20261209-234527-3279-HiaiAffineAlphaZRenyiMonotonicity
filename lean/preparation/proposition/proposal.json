@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\rho$ and $\\sigma$ be positive semidefinite complex matrices of the same size, with $\\rho\\ne 0$ and $\\ker\\sigma\\subseteq\\ker\\rho$. For $\\alpha>0$ and $z>0$, use Hiai’s finite α-z-Rényi divergence given by",
+      "id": "matrix-inputs",
+      "lean_fragment": "∀ (d : Type u) [Fintype d] [DecidableEq d] (ρ σ : Matrix d d ℂ),\n    ρ.PosSemidef → σ.PosSemidef → ρ ≠ 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Support inclusion $s(\\rho)\\le s(\\sigma)$ is equivalent to $\\ker\\sigma\\subseteq\\ker\\rho$.",
+      "id": "support-inclusion",
+      "lean_fragment": "(∀ x : d → ℂ, σ *ᵥ x = 0 → ρ *ᵥ x = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "X_{\\alpha,z}&=\\rho^{\\alpha/(2z)}\\sigma^{(1-\\alpha)/(2z)},\\\\",
+      "id": "spectral-product",
+      "lean_fragment": "let X := CFC.rpow ρ (α / (2 * z)) * CFC.rpow σ ((1 - α) / (2 * z))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Q_{\\alpha,z}(\\rho\\Vert\\sigma)&=\\operatorname{Tr}\\!\\left[(X_{\\alpha,z}^*X_{\\alpha,z})^z\\right],\\\\",
+      "id": "trace-moment",
+      "lean_fragment": "let Q := (Matrix.trace (CFC.rpow (Xᴴ * X) z)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_{\\alpha,z}(\\rho\\Vert\\sigma)&=\\frac{\\log\\!\\bigl(Q_{\\alpha,z}(\\rho\\Vert\\sigma)/\\operatorname{Tr}\\rho\\bigr)}{\\alpha-1}\n\\qquad(\\alpha\\ne 1),\\\\",
+      "id": "logarithmic-quotient",
+      "lean_fragment": "Real.log (Q / (Matrix.trace ρ).re) / (α - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_{1,z}(\\rho\\Vert\\sigma)&=\\frac{\\operatorname{Tr}\\bigl(\\rho(\\log\\rho-\\log\\sigma)\\bigr)}{\\operatorname{Tr}\\rho}.",
+      "id": "order-one",
+      "lean_fragment": "if α = 1 then\n    (Matrix.trace (ρ * (CFC.log ρ - CFC.log σ))).re / (Matrix.trace ρ).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such pair in every finite dimension, every $\\kappa>0$ and $z_0\\ge 0$, and every $0<\\alpha\\le\\beta$, does the following inequality hold along $z(t)=\\kappa t+z_0$?",
+      "id": "affine-domain",
+      "lean_fragment": "∀ κ z₀ : ℝ, 0 < κ → 0 ≤ z₀ →\n      MonotoneOn (fun α => HiaiAffineRenyi.divergence ρ σ α (κ * α + z₀))\n        (Set.Ioi (0 : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_{\\alpha,z(\\alpha)}(\\rho\\Vert\\sigma)\\le D_{\\beta,z(\\beta)}(\\rho\\Vert\\sigma)",
+      "id": "monotone-comparison",
+      "lean_fragment": "MonotoneOn (fun α => HiaiAffineRenyi.divergence ρ σ α (κ * α + z₀))\n        (Set.Ioi (0 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2d923a7b7a184c3258d6a4d3eccdbb506418852f",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the positive-slope and support-inclusion restriction for all positive orders, with the normalized trace quotient away from one and the normalized Umegaki value at one.",
+      "credit": "Fumio Hiai poses the question and records the fixed-parameter theorem and the comparisons starting below one in arXiv:2402.16067v3, §3. The fixed TrureTuring declaration AlphaZAffine.result proves the stated restriction.",
+      "motivation": "Hiai asks whether monotonicity in the Rényi order persists when the second parameter varies with the order along an affine line. The finite supported case already includes singular inputs and comparisons across order one.",
+      "statement": "Let $\\rho$ and $\\sigma$ be positive semidefinite complex matrices of the same size, with $\\rho\\ne 0$ and $\\ker\\sigma\\subseteq\\ker\\rho$. For $\\alpha>0$ and $z>0$, use Hiai’s finite α-z-Rényi divergence given by\n\n$$\n\\begin{aligned}\nX_{\\alpha,z}&=\\rho^{\\alpha/(2z)}\\sigma^{(1-\\alpha)/(2z)},\\\\\nQ_{\\alpha,z}(\\rho\\Vert\\sigma)&=\\operatorname{Tr}\\!\\left[(X_{\\alpha,z}^*X_{\\alpha,z})^z\\right],\\\\\nD_{\\alpha,z}(\\rho\\Vert\\sigma)&=\\frac{\\log\\!\\bigl(Q_{\\alpha,z}(\\rho\\Vert\\sigma)/\\operatorname{Tr}\\rho\\bigr)}{\\alpha-1}\n\\qquad(\\alpha\\ne 1),\\\\\nD_{1,z}(\\rho\\Vert\\sigma)&=\\frac{\\operatorname{Tr}\\bigl(\\rho(\\log\\rho-\\log\\sigma)\\bigr)}{\\operatorname{Tr}\\rho}.\n\\end{aligned}\n$$\n\nFor every such pair in every finite dimension, every $\\kappa>0$ and $z_0\\ge 0$, and every $0<\\alpha\\le\\beta$, does the following inequality hold along $z(t)=\\kappa t+z_0$?\n\n$$\nD_{\\alpha,z(\\alpha)}(\\rho\\Vert\\sigma)\\le D_{\\beta,z(\\beta)}(\\rho\\Vert\\sigma)\n$$",
+      "title": "Hiai’s α-z-Rényi divergence monotonicity question on positive-slope affine lines with support inclusion"
+    },
+    "zh": {
+      "contribution": "冻结命题刻画正斜率、支撑包含且阶数为正的情形。阶数不等于一时使用归一化迹的对数商，阶数一取归一化 Umegaki 相对熵。",
+      "credit": "原问、固定第二参数的定理和从低于一的正阶数出发的比较均见 Fumio Hiai 的 arXiv:2402.16067v3 第 3 节。固定提交中的 TrureTuring 声明 AlphaZAffine.result 证明本站登记的限制命题。",
+      "motivation": "Hiai 询问当第二个参数沿仿射直线随 Rényi 阶数变化时，散度是否仍随阶数单调。有限值的支撑包含情形已经涉及奇异矩阵和跨阶数一的比较。",
+      "statement": "设 $\\rho$ 与 $\\sigma$ 为同阶复半正定矩阵，满足 $\\rho\\ne 0$ 和 $\\ker\\sigma\\subseteq\\ker\\rho$。对 $\\alpha>0$ 与 $z>0$，Hiai 的有限值 α-z-Rényi 散度定义如下。\n\n$$\n\\begin{aligned}\nX_{\\alpha,z}&=\\rho^{\\alpha/(2z)}\\sigma^{(1-\\alpha)/(2z)},\\\\\nQ_{\\alpha,z}(\\rho\\Vert\\sigma)&=\\operatorname{Tr}\\!\\left[(X_{\\alpha,z}^*X_{\\alpha,z})^z\\right],\\\\\nD_{\\alpha,z}(\\rho\\Vert\\sigma)&=\\frac{\\log\\!\\bigl(Q_{\\alpha,z}(\\rho\\Vert\\sigma)/\\operatorname{Tr}\\rho\\bigr)}{\\alpha-1}\n\\qquad(\\alpha\\ne 1),\\\\\nD_{1,z}(\\rho\\Vert\\sigma)&=\\frac{\\operatorname{Tr}\\bigl(\\rho(\\log\\rho-\\log\\sigma)\\bigr)}{\\operatorname{Tr}\\rho}.\n\\end{aligned}\n$$\n\n对每个有限维数、每对满足上述条件的矩阵、每组 $\\kappa>0$ 与 $z_0\\ge 0$，以及每组 $0<\\alpha\\le\\beta$，仿射直线 $z(t)=\\kappa t+z_0$ 上是否总有下列不等式？\n\n$$\nD_{\\alpha,z(\\alpha)}(\\rho\\Vert\\sigma)\\le D_{\\beta,z(\\beta)}(\\rho\\Vert\\sigma)\n$$",
+      "title": "Hiai 的 α-z-Rényi 散度单调性问题（正斜率仿射直线与支撑包含）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-234527-3279-HiaiAffineAlphaZRenyiMonotonicity",
+  "review_scope": {
+    "boundary_cases": "The included boundary z₀ = 0 keeps the scale positive for each positive order. Equal orders are allowed. Order one is included via the normalized Umegaki branch, including comparisons that start or end there and comparisons across it.",
+    "correspondence": {
+      "conclusion": "For every ordered pair of positive orders, the divergence at the smaller order and its affine scale is at most the divergence at the larger order and its affine scale.",
+      "correspondence": "Support projection order is reverse kernel inclusion. The finite source trace is real and |X| to the power 2z equals (Xᴴ X) to the power z. MonotoneOn on Set.Ioi 0 quantifies exactly the ordered positive pairs in the manuscript.",
+      "definitions": "Section 3 p. 5 defines the finite trace moment using |X| to the power 2z, its normalized logarithmic quotient, and the normalized Umegaki value at order one. The target uses the same expressions in spectral functional calculus.",
+      "hypotheses": "The target fixes two complex positive semidefinite matrices of any common finite size, nonzero ρ and ker σ contained in ker ρ. It assumes positive κ and nonnegative z₀, so every positive order has positive scale.",
+      "reviewer": "site-review-GAB_XL4NLiaS4PAH_A_w8VthtbIZ6TeaDNq0XqPCSyU",
+      "scope": "The registered restriction covers positive orders and positively sloped affine lines with support inclusion. Hiai’s fixed-scale case, extended-value inputs and comparisons involving order zero lie outside the frozen quantifiers.",
+      "source_statement": "Hiai, arXiv:2402.16067v3, Remark 3.2 on pp. 6–7 asks whether α ↦ D at (α, κα + z₀) is nondecreasing for nonnegative κ and z₀ where the scale is positive."
+    },
+    "dependencies": "The frozen Target imports only Mathlib, whose matrix order, trace, conjugate transpose and spectral functional calculus express the source formulas. Solution imports the fixed TrureTuring module separately.",
+    "domains": "The manuscript quantifies all common finite matrix sizes over ℂ and all real affine parameters and positive orders subject to the stated conditions. Fintype and DecidableEq allow finite matrix operations, and ρ ≠ 0 rules out the empty index type.",
+    "nonvacuity": "In dimension two, ρ = σ = diag(1,0) and κ = 1, z₀ = 0 satisfy every input condition with singular matrices. The orders 1/2, 1 and 2 demonstrate that comparisons across and at one are in the domain.",
+    "preparer": "site-publication-2d923a7b7a184c3258d6a4d3eccdbb506418852f",
+    "reviewer": "site-review-GAB_XL4NLiaS4PAH_A_w8VthtbIZ6TeaDNq0XqPCSyU",
+    "source_sha256": "446533bf6c15c7a9a685807876c193ac50efaa4017ad2a26cfce50fd74e512ae",
+    "target_digest": "8a4c163c319371e583307030c3a31ac1ae7ee9e1278d1538e6d9795aeb04b323"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Fumio Hiai"
+    ],
+    "locator": "§3, Remark 3.2, pp. 6–7. The affine-line question starts on p. 7.",
+    "path": "README.md",
+    "prior_credit": "Hiai poses the affine-line question in Remark 3.2 for nonnegative slope and intercept where z is positive. Theorem 3.1(ii) gives the constant-line case, and Remark 3.2 gives the comparison starting at orders strictly between zero and one. The cited TrureTuring declaration D5.S3.Quantum.Divergence.AlphaZAffine.result proves the positive-slope, support-inclusion case represented by this target for all positive orders.",
+    "revision": "2d923a7b7a184c3258d6a4d3eccdbb506418852f",
+    "sha256": "446533bf6c15c7a9a685807876c193ac50efaa4017ad2a26cfce50fd74e512ae"
+  },
+  "source_digest": "446533bf6c15c7a9a685807876c193ac50efaa4017ad2a26cfce50fd74e512ae",
+  "sources": {
+    "README.md": {
+      "sha256": "446533bf6c15c7a9a685807876c193ac50efaa4017ad2a26cfce50fd74e512ae"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped MatrixOrder Matrix.Norms.L2Operator ComplexOrder\n\nuniverse u\n\n/-- The finite α-z-Rényi divergence on the domain with support inclusion. -/\nnoncomputable def HiaiAffineRenyi.divergence {d : Type u} [Fintype d] [DecidableEq d]\n    (ρ σ : Matrix d d ℂ) (α z : ℝ) : ℝ :=\n  if α = 1 then\n    (Matrix.trace (ρ * (CFC.log ρ - CFC.log σ))).re / (Matrix.trace ρ).re\n  else\n    let X := CFC.rpow ρ (α / (2 * z)) * CFC.rpow σ ((1 - α) / (2 * z))\n    let Q := (Matrix.trace (CFC.rpow (Xᴴ * X) z)).re\n    Real.log (Q / (Matrix.trace ρ).re) / (α - 1)\n\n/-- Hiai's Remark 3.2 for positive slopes and support inclusion. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : Type u) [Fintype d] [DecidableEq d] (ρ σ : Matrix d d ℂ),\n    ρ.PosSemidef → σ.PosSemidef → ρ ≠ 0 →\n    (∀ x : d → ℂ, σ *ᵥ x = 0 → ρ *ᵥ x = 0) →\n    ∀ κ z₀ : ℝ, 0 < κ → 0 ≤ z₀ →\n      MonotoneOn (fun α => HiaiAffineRenyi.divergence ρ σ α (κ * α + z₀))\n        (Set.Ioi (0 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "8a4c163c319371e583307030c3a31ac1ae7ee9e1278d1538e6d9795aeb04b323"
+  },
+  "target_id": "proposition"
+}
